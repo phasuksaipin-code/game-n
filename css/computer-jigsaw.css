@@ -1,0 +1,319 @@
+/* ==========================================================================
+   Computer Jigsaw Puzzle Game Styles (เกมต่อภาพจิ๊กซอว์อุปกรณ์คอมพิวเตอร์)
+   ========================================================================== */
+
+/* Background layer using dedicated preschool computer classroom artwork */
+.computer-jigsaw-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: 
+    linear-gradient(135deg, rgba(240, 249, 255, 0.45) 0%, rgba(224, 242, 254, 0.55) 100%),
+    url('../assets/images/bg_computer_jigsaw.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  filter: saturate(1.1) brightness(1.02);
+}
+
+/* Level Selector Bar for 9 computer levels */
+.computer-selector-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 6px 20px 10px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(6, 182, 212, 0.4) transparent;
+  position: relative;
+  z-index: 10;
+}
+
+.computer-selector-bar::-webkit-scrollbar {
+  height: 6px;
+}
+
+.computer-selector-bar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.computer-selector-bar::-webkit-scrollbar-thumb {
+  background: rgba(6, 182, 212, 0.4);
+  border-radius: 999px;
+}
+
+.computer-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #e0f2fe;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0369a1;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px rgba(6, 182, 212, 0.12);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  flex-shrink: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.computer-tab-btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  background: #ffffff;
+  color: #0284c7;
+  box-shadow: 0 6px 14px rgba(6, 182, 212, 0.22);
+}
+
+.computer-tab-btn.active {
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px) scale(1.05);
+}
+
+.computer-tab-btn .tab-count {
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.1);
+  color: inherit;
+}
+
+.computer-tab-btn.active .tab-count {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Board frame aspect ratio matches artwork (~1122/1402 portrait) */
+.jigsaw-board-panel .board-frame {
+  aspect-ratio: 1122 / 1402;
+  max-width: 100%;
+  max-height: calc(100vh - 210px);
+  background: rgba(255, 255, 255, 0.88);
+  border: 4px solid #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(6, 182, 212, 0.18), 0 4px 12px rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Slots and Placed pieces */
+.board-slot {
+  fill: rgba(255, 255, 255, 0.12);
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 3.5px;
+  stroke-dasharray: 8 6;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.board-slot:hover, .board-slot.drag-over {
+  fill: rgba(245, 158, 11, 0.35);
+  stroke: #f59e0b;
+  stroke-width: 5px;
+  stroke-dasharray: none;
+  filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.65));
+}
+
+.board-slot.shake-error {
+  animation: slotShake 0.4s ease-in-out;
+  stroke: #ef4444;
+  fill: rgba(239, 68, 68, 0.25);
+}
+
+@keyframes slotShake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.placed-piece {
+  animation: piecePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes piecePop {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.piece-card {
+  touch-action: pan-y;
+  background: #ffffff;
+  border: 3px solid #e0f2fe;
+  border-radius: 16px;
+  padding: 6px;
+  position: relative;
+  cursor: grab;
+  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.1);
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.piece-card:hover {
+  transform: translateY(-3px) scale(1.03);
+  border-color: #38bdf8;
+  box-shadow: 0 8px 20px rgba(6, 182, 212, 0.2);
+}
+
+.piece-card.selected {
+  border-color: #f59e0b;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35), 0 8px 20px rgba(245, 158, 11, 0.25);
+  transform: translateY(-4px) scale(1.05);
+}
+
+.piece-card.is-placed {
+  opacity: 0.22;
+  pointer-events: none;
+  filter: grayscale(0.8);
+  transform: scale(0.92);
+}
+
+.piece-number-tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: rgba(2, 132, 199, 0.85);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+
+/* Desktop layout & Tray vertical scroll for 6-12 pieces */
+@media (min-width: 901px) {
+  html, body {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .jigsaw-viewport {
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+  }
+
+  .jigsaw-arena {
+    height: calc(100vh - 135px);
+    max-height: calc(100vh - 135px);
+    overflow: hidden;
+    padding: 4px 18px 12px;
+    align-items: stretch;
+  }
+
+  .jigsaw-board-panel {
+    height: 100%;
+    max-height: 100%;
+  }
+
+  .jigsaw-board-panel .board-frame {
+    max-width: 100%;
+    max-height: calc(100vh - 175px);
+  }
+
+  .jigsaw-tray-panel {
+    display: flex;
+    flex-direction: column;
+    width: 330px;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.82);
+    border: 3px solid rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(6, 182, 212, 0.12);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 12px;
+  }
+
+  .tray-cards-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+    padding: 6px 6px 16px;
+    min-height: 0;
+    align-content: start;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #38bdf8 #f0f9ff;
+  }
+
+  .tray-cards-container::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .tray-cards-container::-webkit-scrollbar-track {
+    background: #f0f9ff;
+    border-radius: 8px;
+  }
+
+  .tray-cards-container::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #38bdf8, #0284c7);
+    border-radius: 8px;
+    border: 1px solid #ffffff;
+  }
+
+  .tray-cards-container::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #0284c7, #0369a1);
+  }
+}
+
+/* Media Queries for tablets & phones */
+@media (max-width: 900px) {
+  .computer-selector-bar {
+    padding: 4px 12px 8px;
+    gap: 8px;
+  }
+  .computer-tab-btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+  .jigsaw-tray-panel {
+    width: 100%;
+    max-height: 220px;
+    height: auto;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 16px;
+    padding: 8px;
+  }
+  .tray-cards-container {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 8px;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .tray-cards-container .piece-card {
+    min-width: 100px;
+    width: 100px;
+    flex-shrink: 0;
+  }
+}

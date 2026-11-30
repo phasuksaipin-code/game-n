@@ -13,7 +13,7 @@
   ```text
   assets/images/bg_<game_name>.jpg
   ```
-  *(ตัวอย่าง: `bg_thai_select.jpg`, `bg_thai_tracing.jpg`, `bg_before_after.jpg`, `bg-career.jpg`)*
+  *(ตัวอย่าง: `bg_computer_jigsaw.jpg`, `bg_thai_select.jpg`, `bg_thai_tracing.jpg`, `bg_before_after.jpg`, `bg-career.jpg`)*
 * **ขนาดและอัตราส่วน**:
   * อัตราส่วนแนวนอน **16:9**
   * ขนาดความละเอียดมาตรฐาน **1376 × 768 px** (หรือ $1920 \times 1080$ px บีบอัดเหมาะสม)
